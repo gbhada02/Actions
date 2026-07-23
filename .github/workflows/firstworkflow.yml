@@ -1,0 +1,15 @@
+name: firstworflow
+
+on : [push]
+
+
+jobs: 
+  run-shell-commands:
+    runs-on: ubuntu-latest
+    steps: 
+       - name : echo a string
+         run : echo "Hellow worlds"
+       - name : multiple commands
+         run: |
+           node -v
+           npm -v
