@@ -1,0 +1,14 @@
+name: 05 - 01 - Event Filters and activity type
+
+on: 
+  pull_request:
+    types: [opened, synchronize]
+    branches: 
+         - main
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+       - name: "steps"
+         run: echo "running whenever pr opened"
