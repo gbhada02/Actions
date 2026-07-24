@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
        - name: "steps"
-         run: "running whenever pr opened"
+         run: echo "running whenever pr openeds"
