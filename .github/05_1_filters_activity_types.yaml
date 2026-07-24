@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
        - name: "steps"
-         run: echo "running whenever pr opened"
+         run: echo "running whenever pr openedss"
