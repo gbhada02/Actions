@@ -3,6 +3,8 @@ name: 02 -Workflow Events
 on: 
     push:
         branches: ganesh
+    pull_request: 
+        branches: main 
 
 jobs: 
   echo:
