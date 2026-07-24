@@ -2,8 +2,9 @@ name: 05 - 01 - Event Filters and activity type
 
 on: 
   pull_request:
-    type: [opened,synchronize]
-    branches: main
+    types: [opened, synchronize]
+    branches: 
+         -main
 
 jobs:
   echo:
