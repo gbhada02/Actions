@@ -13,4 +13,4 @@ jobs:
                    echo "ref- <${{github.ref}}>"
 
             - name: "Retrieve Variables"
-              run: echo "ff ${{vars.MY_VAR}}"
+              run: echo "variables ${{vars.MY_VAR}}"
