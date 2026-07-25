@@ -1,0 +1,36 @@
+name: 07 - Using Expressions
+on:
+    push:
+    workflow_dispatch:
+      inputs:
+        debug:
+            type: boolean
+            default: false
+
+run-name: "07 using Expressions | Debug - ${{inputs.debug || false}}"
+
+env:
+    MY_VAR_WITH_DEFAULT: ${{vars.MY_VAR || 'not defined'}}
+
+jobs:
+    echo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "[debug] Print start-up data"
+              if: inputs.debug
+              run: |
+                echo "Triggered by: ${{github.event_name}}"
+                echo "Branch - ${{github.ref}}"
+                echo "commit SHA -${{github.SHA}}"
+                echo "Runner OS-${{runner.os}}"
+
+            - name: "[debug] print when triggerede from main"
+              if: inputs.debug  && github.ref == 'refs/heads/main'
+              run: echo "I was trigger from the main"
+
+            - name: "Greeting"
+              run: echo "Hello Word"
+
+            - name: "usw env"
+              run: echo "my var ${{env.MY_VAR_WITH_DEFAULT}}"
+
