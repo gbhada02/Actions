@@ -1,0 +1,16 @@
+name: 06 - Contexts
+
+on: 
+  - push
+  - workflow_dispatch
+
+jobs:
+    echo-data:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "display-information"
+              run: echo "Event name ${{github.event_name}} "
+                   echo "ref- <${{github.ref}}>"
+
+            - name: "Retrieve Variables"
+              run: echo "ff ${{vars.MY_VAR}}"
