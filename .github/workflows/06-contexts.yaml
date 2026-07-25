@@ -1,8 +1,12 @@
 name: 06 - Contexts
-
+run-name: o6 contexts ${{github.event.inputs.debug}}
 on: 
-  - push
-  - workflow_dispatch
+    push:
+    workflow_dispatch:
+       inputs:
+        debug:
+            type: boolean
+            default: false
 
 jobs:
     echo-data:
@@ -13,4 +17,4 @@ jobs:
                    echo "ref- <${{github.ref}}>"
 
             - name: "Retrieve Variables"
-              run: echo "ff ${{vars.MY_VAR}}"
+              run: echo "variables ${{vars.MY_VAR}}"
