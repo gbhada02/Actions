@@ -22,7 +22,7 @@ jobs:
               run: echo ""
             - name: "build"
               id: build1
-              run: echo "status=success" >> "$GITHUB_OUTPUT"
+              run: echo "status = ${{inputs.butild-status}}" >> "$GITHUB_OUTPUT"
 
     deploy:
         runs-on:  ubuntu-latest
