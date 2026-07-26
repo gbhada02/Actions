@@ -1,0 +1,33 @@
+name: 12- working with outputs
+
+on:
+    push:
+    workflow_dispatch:
+       inputs:
+         butild-status:
+            type: choice
+            options:
+             - success
+             - failure
+            default: success
+
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        outputs: 
+            build-status: ${{steps.build1.outputs.status}}
+        steps:
+            - name: "print github_output path"
+              run: echo ""
+            - name: "build"
+              id: build1
+              run: echo "status=success" >> "$GITHUB_OUTPUT"
+
+    deploy:
+        runs-on:  ubuntu-latest
+        needs: build
+        steps:
+          - name: "print output from other job"
+            if: ${{needs.build.outputs.build-status == 'success'}}
+            run: echo "deploy the job"
